@@ -383,6 +383,35 @@ header, #dock, #buildPanel, #sidePanel, #inspector, #tutorialCard, #toasts{trans
 .chronItem:hover{border-color:#c9a33f;box-shadow:0 2px 8px rgba(160,120,40,.25)}
 .chronItem .chIcon{font-size:19px;line-height:1.2}
 @media (max-width:720px){.obsLabel{display:none}}
+/* Keep the republic visible; instruments are available on demand. */
+#app>header,#dock,#observeOverlay{display:none!important}
+#buildPanel:not(.open),#sidePanel:not(.open){visibility:hidden;pointer-events:none}
+#republic-toggle{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:61;min-height:44px;padding:0 13px;border:1px solid #fff0b9;border-radius:7px;background:#383347;color:#fff2ce;font:700 13px system-ui,sans-serif;box-shadow:0 2px 8px #1d203977}
+body:has(#buildPanel.open,#sidePanel.open) #republic-toggle{visibility:hidden}
+#republic-toggle:focus-visible,#republic-controls :focus-visible,#place-mode button:focus-visible{outline:3px solid #9b5c04;outline-offset:2px}
+#republic-controls{width:min(352px,calc(100% - 24px));max-height:calc(100% - 24px);padding:13px 14px;margin:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) auto auto;border:1px solid #ad8a5b;border-radius:10px;background:#fff7e3;color:#382c3d;box-shadow:0 12px 32px #25203765;overflow:auto}
+#republic-controls::backdrop{background:#25203725}
+#republic-controls h2{margin:0;font:700 20px Georgia,serif}
+#republic-controls h3{font-size:13px;margin:14px 0 6px}
+#republic-controls p{font-size:13px;margin:7px 0}
+#republic-controls .rep-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#republic-controls .rep-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#republic-controls button{min-height:44px;padding:4px 8px;text-align:left;border:1px solid #ccaf81;border-radius:6px;background:#fff0ce;color:#382c3d;font:650 13px system-ui,sans-serif}
+#republic-controls .rep-close{min-width:44px;text-align:center}
+#republic-controls summary{cursor:pointer;padding:10px 0;min-height:44px;font-weight:650}
+#republic-controls details{margin-top:7px;border-top:1px solid #d9bf95}
+#place-mode{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:36;display:flex;align-items:center;gap:9px;max-width:calc(100% - 18px);width:max-content;padding:3px 5px 3px 10px;border-radius:7px;background:#383347;color:#fff2ce;font:600 13px system-ui,sans-serif}
+#place-mode[hidden],.observe #place-mode{display:none}
+#place-mode button{min-height:44px;padding:4px 9px;border:0;border-radius:4px;background:#fff0ce;color:#382c3d;font-weight:700}
+#titleCard .pre,#titleCard .tag,#titlePlaque,#titleCard .foot,#btnHow,.titleBtns:has(#btnContinue:not([hidden])) #btnNewGame{display:none!important}
+#titleScreen{align-items:flex-end;justify-content:flex-start;padding:0 0 max(20px,env(safe-area-inset-bottom)) max(17px,env(safe-area-inset-left))}
+#titleCard{text-align:left;padding:0;max-width:min(85vw,430px)}
+#titleCard h1{font-size:clamp(25px,4vw,44px);margin:0 0 9px;line-height:1.05}
+#titleCard h1 br{display:none}
+#titleCard h1 br::after{content:' '}
+#titleCard .titleBtns{justify-content:flex-start;gap:0;margin:0}
+#titleCard .titleBtns button{min-height:44px;padding:6px 12px;font-size:13px}
+#tutorialCard:not(.requested){display:none!important}
 </style>
 </head>
 <body>
@@ -630,7 +659,7 @@ header, #dock, #buildPanel, #sidePanel, #inspector, #tutorialCard, #toasts{trans
   <span class="tw" style="top:58%;left:70%;font-size:15px;animation-delay:-1.6s">✦</span>
   <div id="titleCard">
     <div class="pre">An independent feline republic presents</div>
-    <h1>THE <span class="gold">S'MORES</span><br>REPUBLIC</h1>
+    <h1>THE <span class="gold">S'MORES</span><br> REPUBLIC</h1>
     <p class="tag">Docks, cafés, elections — and mandatory napping.</p>
     <div id="titlePlaque"><canvas id="titleCanvas" width="400" height="230" aria-label="Smudge, founding resident"></canvas></div>
     <div class="titleBtns">
@@ -3586,7 +3615,7 @@ function showInspectorTile(t){
 /* ---------- Tutorial ---------- */
 const TUTORIAL=[
  {t:'<b>Welcome to the S\u2019mores Republic!</b> You are the government of a small nation of cats, founded by <b>Smudge</b> ⭐ (cream coat, slate mask, blue eyes — impossible to miss). Drag to look around, scroll/pinch to zoom.',b:'Show me'},
- {t:'<b>Build a Sunbathing Plaza</b> from the Construction panel (90 🪙). Cats need joy, and sunbeams are the national resource. Click the plaza card, then click the map.',b:'Build sunshine'},
+ {t:'<b>Build a Sunbathing Plaza</b> from Menu → Build (90 🪙). Cats need joy, and sunbeams are the national resource. Click the plaza card, then click the map.',b:'Build sunshine'},
  {t:'<b>Fish = money.</b> Your dock already catches fish. Build a <b>Fish Market</b> to sell them, and a <b>Cardboard Factory</b> — almost everything is built from cardboard.',b:'Make it rain fish'},
  {t:'<b>Visitors need homes.</b> Build <b>Cat Cottages</b> and wandering cats will move in, get jobs, make friends and occasionally sit directly in your way. That last part is free.',b:'Grow the nation'},
  {t:'<b>Neighbouring buildings combine!</b> A dock beside a market creates the <i>Fresh Catch Premium</i>. Check the <b>Journal 📖</b> for all 26 combinations and hints.',b:'Discover secrets'},
@@ -4363,7 +4392,7 @@ function showHelp(){
    +'<div class="mBtns"><button class="solid" onclick="closeModal()">I am ready to govern</button></div>');
 }
 $('btnHow').addEventListener('click',()=>{audioInit();showHelp();});
-$('tutNext').addEventListener('click',()=>{audioInit();SFX.pop();const n=tutorialStep+1;if(n>=TUTORIAL.length){tutorialDone=true;showTutorial(-1);if(S){S.tutorialStep=99;saveGame(false);}toast('🎓 Tutorial complete','Follow the 🎯 objectives at the bottom of the map. The cats will take it from here. Mostly.','good');}else showTutorial(n);});
+$('tutNext').addEventListener('click',()=>{audioInit();SFX.pop();const n=tutorialStep+1;if(n>=TUTORIAL.length){tutorialDone=true;showTutorial(-1);if(S){S.tutorialStep=99;saveGame(false);}toast('🎓 Tutorial complete','Open Menu → Goals to see your objectives. The cats will take it from here. Mostly.','good');}else showTutorial(n);});
 $('tutSkip').addEventListener('click',()=>{tutorialDone=true;showTutorial(-1);if(S){S.tutorialStep=99;saveGame(false);}});
 
 /* ============================================================
@@ -4384,11 +4413,9 @@ function startNewGame(skipConfirm){
   centerCamera();
   refreshAllUI();
   tutorialDone=false; showTutorial(0);
-  setTimeout(()=>{if(!titleMode)toast('🌅 Welcome, Your Whiskers','Smudge and three citizens await your first decree. Build a Sunbathing Plaza to begin.','gov');},600);
   setTimeout(()=>{if(!titleMode&&S.cats.some(c=>c.isSmudge))SFX.meow();},1400);
   saveGame(false);
   dirtyTab=true;dirtyBuild=true;
-  if(window.innerWidth>720)openDock('build');
 }
 function continueGame(){
   if(!loadSave()){toast('No saved republic found','Found a new one instead.','bad');startNewGame(true);return;}
@@ -4399,7 +4426,6 @@ function continueGame(){
   refreshAllUI();
   if(S.tutorialStep>=0&&S.tutorialStep<90){tutorialDone=false;showTutorial(S.tutorialStep);}
   else{tutorialDone=true;showTutorial(-1);}
-  toast('🌅 Welcome back','The republic endured. Day '+S.day+' · '+residentCats().length+' citizens · '+S.buildings.length+' buildings.','gov');
 }
 $('btnNewGame').addEventListener('click',()=>{
   audioInit();
@@ -4516,7 +4542,75 @@ function boot(){
   // opening pointer interaction unlocks audio (browser policy)
   window.addEventListener('pointerdown',audioInit,{once:false});
 }
+// Quiet presentation shell. Original controls continue to own all game actions.
+function installRepublicControls(){
+ const root=document.createElement('div');
+ root.innerHTML='<button type="button" id="republic-toggle" aria-haspopup="dialog" aria-controls="republic-controls" aria-expanded="false">Menu</button><dialog id="republic-controls" aria-labelledby="republic-menu-title"></dialog><div id="place-mode" hidden><span></span><button type="button">Cancel</button></div>';
+ document.body.append(root);
+ const toggle=$('republic-toggle'), menu=$('republic-controls'), placement=$('place-mode');
+ const buttons=rows=>'<div class="rep-actions">'+rows.map(([label,key])=>'<button type="button" data-rep="'+key+'">'+label+'</button>').join('')+'</div>';
+ const click=id=>$(id).click();
+ const targets={settings:'btnMenu',guide:'btnHow',new:'btnNewGame',pause:'btnPause',speed1:'btnSpeed1',speed2:'btnSpeed2',speed4:'btnSpeed3',save:'btnSave',sound:'btnSound',zoomIn:'btnZoomIn',zoomOut:'btnZoomOut',focus:'btnSmudge',center:'btnCenter',observe:'btnObserve',next:'obsNext'};
+ toggle.onclick=()=>{
+   if($('modalWrap').classList.contains('open'))return;
+   const heading='<div class="rep-top"><h2 id="republic-menu-title">Republic menu</h2><button class="rep-close" type="button" data-rep="close" aria-label="Close menu">✕</button></div>';
+   const game=[['Build','build'],['Citizens','citizens'],['Government','gov'],['Journal','journal'],['Goals','goals'],['Economy','economy']];
+   const play=[['Settings and saves','settings'],['Tutorial','tutorial'],['Find Smudge','focus'],[observeMode?'Govern again':'Observe','observe']];
+   if(observeMode)play.push(['Next citizen','next']);
+   menu.innerHTML=heading+(titleMode
+     ?buttons([['How to govern','guide'],['Settings and saves','settings'],['Found a new republic','new']])
+     :buttons(game)+'<h3>Game</h3>'+buttons(play)
+      +'<details><summary>Resources and view</summary><p>'+[
+       ['Coins','resCoins'],['Fish','resFish'],['Cardboard','resCard'],['Meals','resMeals'],['Toys','resToys'],['Approval','resApproval'],['Population','resPop']
+      ].map(([k,id])=>k+' '+$(id).textContent).join(' · ')+'</p><p>'+$('clockText').textContent+'</p>'
+      +buttons([[S.paused?'Resume':'Pause','pause'],['1× speed','speed1'],['2× speed','speed2'],['4× speed','speed4'],['Zoom in','zoomIn'],['Zoom out','zoomOut'],['Centre on town','center'],['Save now','save'],[S.settings.sound?'Sound off':'Sound on','sound']])+'</details>');
+   menu.showModal();toggle.setAttribute('aria-expanded','true');
+ };
+ menu.addEventListener('keydown',e=>e.stopPropagation());
+ menu.addEventListener('close',()=>{toggle.setAttribute('aria-expanded','false');if(!$('modalWrap').classList.contains('open')&&!$('main').querySelector('aside.open :focus'))toggle.focus({preventScroll:true});});
+ menu.addEventListener('click',e=>{
+   if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close();return;}
+   const key=e.target.closest('[data-rep]')?.dataset.rep;
+   if(!key)return;
+   menu.close();
+   if(key==='close')return;
+   audioInit();
+   if(!titleMode&&['build','citizens','gov','journal','goals','economy'].includes(key)){
+      if(observeMode)exitObserve();
+      openDock(key);
+      $('main').querySelector('aside.open .drawerClose')?.focus({preventScroll:true});
+   }else if(key==='tutorial'){
+      if(observeMode)exitObserve();
+      $('tutorialCard').classList.add('requested');
+      showTutorial(S.tutorialStep>=0&&S.tutorialStep<TUTORIAL.length?S.tutorialStep:0);
+   }else if(Object.hasOwn(targets,key))click(targets[key]);
+ });
+ placement.querySelector('button').onclick=()=>{cancelTool();refreshPlacement();toggle.focus({preventScroll:true});};
+ function refreshPlacement(){
+   const name=mode==='build'?BLD[buildTool]?.name:mode==='tiletool'?TILE_TOOLS.find(x=>x.id===tileTool)?.name:mode==='demolish'?'Demolish':null;
+   placement.hidden=!name||titleMode||$('buildPanel').classList.contains('open');
+   if(name)placement.querySelector('span').textContent=name+' · choose a spot';
+ }
+ const build=$('buildPanel');
+ build.addEventListener('click',e=>{
+   const card=e.target.closest('.bcard:not(.locked)');
+   if(!card)return;
+   setTimeout(()=>{if(mode!=='select'){closeDrawers();refreshPlacement();placement.querySelector('button').focus({preventScroll:true});}else refreshPlacement();},0);
+ },true);
+ const o=new MutationObserver(refreshPlacement);
+ o.observe(build,{attributes:true,attributeFilter:['class']});
+ o.observe($('buildInfo'),{childList:true,subtree:true});
+ o.observe($('titleScreen'),{attributes:true,attributeFilter:['style']});
+ const tuck=document.createElement('button');tuck.type='button';tuck.className='ghost';tuck.textContent='Hide';
+ tuck.onclick=()=>{$('tutorialCard').classList.remove('requested');toggle.focus({preventScroll:true});};
+ $('tutorialCard').querySelector('.tutBtns').append(tuck);
+ document.querySelectorAll('.drawerClose').forEach(b=>b.addEventListener('click',()=>{if(!placement.hidden)placement.querySelector('button').focus({preventScroll:true});else toggle.focus({preventScroll:true});}));
+ for(const id of ['tutSkip','tutNext'])$(id).addEventListener('click',()=>{if($('tutorialCard').hidden)$('tutorialCard').classList.remove('requested');});
+ refreshPlacement();
+}
+
 boot();
+installRepublicControls();
 
 /* Debug / validation API (used by automated checks; harmless in play) */
 window.SMR={
