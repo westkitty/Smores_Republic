@@ -4195,6 +4195,9 @@ $('obsSmudge').addEventListener('click',()=>findSmudge());
 $('obsNext').addEventListener('click',()=>{cycleObserveTarget(true);});
 $('obsExit').addEventListener('click',()=>exitObserve());
 window.addEventListener('keydown',e=>{
+  // Leave native control activation and editing to the browser.
+  if(e.defaultPrevented||e.target.closest?.('input,select,textarea,[contenteditable]:not([contenteditable="false"])'))return;
+  if(e.key===' '&&e.target.closest?.('button,summary,[role="button"]'))return;
   keys[e.key.toLowerCase()]=true;
   if(e.key===' '){e.preventDefault();togglePause();}
   else if(e.key==='1')setSpeed(1);
